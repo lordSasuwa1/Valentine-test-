@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Océan d'Amour - Pour Toi 💙</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400;600;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-bleu">
+  
+  <div id="particules-ocean" class="particules-fond"></div>
+  
+  <header class="hero-section">
+    <div class="vagues-animation">
+      <svg class="vague vague-1" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z"></path>
+      </svg>
+      <svg class="vague vague-2" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,70 Q300,20 600,70 T1200,70 L1200,120 L0,120 Z"></path>
+      </svg>
+    </div>
+    
+    <div class="hero-contenu">
+      <h1 class="titre-principal">
+        <span class="ligne-titre">Mon Océan</span>
+        <span class="ligne-titre">d'Amour</span>
+      </h1>
+      <p class="sous-titre">Pour celle/celui qui illumine mes vagues 💙</p>
+      <button class="btn-scroll-down" onclick="scrollToSection('messages')">Découvrir ↓</button>
+    </div>
+  </header>
+  
+  <nav id="navigation" class="navigation-principale">
+    <ul class="menu-nav">
+      <li><a href="#messages"><span class="icone">💙</span><span class="label">Mots Doux</span></a></li>
+      <li><a href="#dessin"><span class="icone">🎨</span><span class="label">Canvas</span></a></li>
+      <li><a href="#desirs"><span class="icone">🎁</span><span class="label">Désirs</span></a></li>
+      <li><a href="#musique"><span class="icone">🎵</span><span class="label">Playlist</span></a></li>
+      <li><a href="#galerie"><span class="icone">📸</span><span class="label">Photos</span></a></li>
+    </ul>
+  </nav>
+  
+  <main class="conteneur-principal">
+    
+    <section id="messages" class="section section-messages">
+      <div class="conteneur-section">
+        <header class="header-section">
+          <h2 class="titre-section"><span class="icone-titre">💙</span>Mes Mots Doux pour Toi</h2>
+          <p class="description-section">Chaque message est une vague d'amour qui t'atteint...</p>
+        </header>
+        
+        <div class="zone-action">
+          <button id="btn-nouveau-message" class="btn-principal">
+            <span class="icone">+</span> Ajouter un Message
+          </button>
+        </div>
+        
+        <div id="liste-messages" class="liste-messages"></div>
+        
+        <div id="messages-vide" class="zone-vide">
+          <div class="icone-vide">📭</div>
+          <p>Aucun message pour le moment.</p>
+          <p class="texte-encouragement">Commence par écrire ton premier mot doux !</p>
+        </div>
+      </div>
+    </section>
+    
+    <section id="dessin" class="section section-dessin">
+      <div class="conteneur-section">
+        <header class="header-section">
+          <h2 class="titre-section"><span class="icone-titre">🎨</span>Notre Canvas</h2>
+          <p class="description-section">Dessine-moi ton cœur...</p>
+        </header>
+        
+        <div class="barre-outils-dessin">
+          <div class="groupe-outils">
+            <label class="label-groupe">Outils :</label>
+            <div class="boutons-outils">
+              <button class="btn-outil active" data-outil="brush">🖌️ Pinceau</button>
+              <button class="btn-outil" data-outil="pencil">✏️ Crayon</button>
+              <button class="btn-outil" data-outil="spray">🌊 Spray</button>
+              <button class="btn-outil" data-outil="eraser">⬜ Gomme</button>
+            </div>
+          </div>
+          
+          <div class="groupe-outils">
+            <label class="label-groupe">Couleur :</label>
+            <div class="palette-couleurs">
+              <button class="btn-couleur active" data-couleur="#2874a6" style="background: #2874a6;"></button>
+              <button class="btn-couleur" data-couleur="#5dade2" style="background: #5dade2;"></button>
+              <button class="btn-couleur" data-couleur="#aed6f1" style="background: #aed6f1;"></button>
+              <button class="btn-couleur" data-couleur="#f4d03f" style="background: #f4d03f;"></button>
+              <button class="btn-couleur" data-couleur="#ffffff" style="background: #ffffff; border: 2px solid #ccc;"></button>
+              <button class="btn-couleur" data-couleur="#000000" style="background: #000000;"></button>
+              <input type="color" id="color-picker" class="selecteur-couleur-custom" value="#2874a6">
+            </div>
+          </div>
+          
+          <div class="groupe-outils">
+            <label class="label-groupe">Taille : <span id="taille-display">5</span>px</label>
+            <input type="range" id="brush-size" min="1" max="50" value="5" class="slider-taille">
+          </div>
+          
+          <div class="groupe-outils actions-canvas">
+            <button class="btn-action-canvas" id="btn-sauvegarder-dessin">💾 Sauvegarder</button>
+            <button class="btn-action-canvas" id="btn-telecharger-dessin">📥 Télécharger</button>
+            <button class="btn-action-canvas" id="btn-effacer-canvas">🗑️ Effacer</button>
+          </div>
+        </div>
+        
+        <div class="conteneur-canvas">
+          <canvas id="canvas-dessin" width="800" height="600"></canvas>
+          <div class="overlay-instructions" id="overlay-canvas">
+            <p>✨ Clique et dessine pour commencer ✨</p>
+          </div>
+        </div>
+        
+        <div class="galerie-dessins-sauvegardes">
+          <h3 class="titre-galerie">💾 Dessins Sauvegardés</h3>
+          <div id="liste-dessins-sauvegardes" class="grille-dessins"></div>
+          <div id="dessins-vide" class="zone-vide-dessins">
+            <p>Aucun dessin sauvegardé</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="desirs" class="section section-desirs">
+      <div class="conteneur-section">
+        <header class="header-section">
+          <h2 class="titre-section"><span class="icone-titre">🎁</span>Mes Désirs Affectionnés</h2>
+          <p class="description-section">Avec une touche d'humour 😪</p>
+        </header>
+        
+        <div class="zone-controles-desirs">
+          <button id="btn-nouveau-desir" class="btn-principal">+ Ajouter un Désir</button>
+          
+          <div class="filtres-desirs">
+            <select id="filtre-categorie" class="select-filtre">
+              <option value="tous">Toutes catégories</option>
+              <option value="voyage">🌍 Voyage</option>
+              <option value="romantique">💐 Romantique</option>
+              <option value="moments">😴 Moments Intimes</option>
+              <option value="cadeaux">🎁 Cadeaux</option>
+              <option value="experiences">✨ Expériences</option>
+            </select>
+            
+            <select id="filtre-statut" class="select-filtre">
+              <option value="tous">Tous</option>
+              <option value="en-attente">En attente</option>
+              <option value="realise">Réalisés ✓</option>
+            </select>
+          </div>
+        </div>
+        
+        <div id="liste-desirs" class="liste-desirs"></div>
+        
+        <div id="desirs-vide" class="zone-vide">
+          <div class="icone-vide">🎁</div>
+          <p>Aucun désir pour le moment</p>
+        </div>
+        
+        <div class="statistiques-desirs">
+          <div class="stat-item">
+            <span class="stat-nombre" id="stat-total">0</span>
+            <span class="stat-label">Total</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-nombre" id="stat-realise">0</span>
+            <span class="stat-label">Réalisés</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-nombre" id="stat-attente">0</span>
+            <span class="stat-label">En attente</span>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <section id="musique" class="section section-musique">
+      <div class="conteneur-section">
+        <header class="header-section">
+          <h2 class="titre-section"><span class="icone-titre">🎵</span>Bande Son de Notre Amour</h2>
+          <p class="description-section">Les chansons qui racontent notre histoire...</p>
+        </header>
+        
+        <div id="playlist" class="playlist-container"></div>
+        
+        <div class="encart-conseil">
+          <span class="icone-conseil">💡</span>
+          <p>Playlist soigneusement sélectionnée pour toi 💙</p>
+        </div>
+      </div>
+    </section>
+    
+    <section id="galerie" class="section section-galerie">
+      <div class="conteneur-section">
+        <header class="header-section">
+          <h2 class="titre-section"><span class="icone-titre">📸</span>Nos Souvenirs</h2>
+          <p class="description-section">Chaque photo raconte notre histoire...</p>
+        </header>
+        
+        <div class="tabs-galerie">
+          <button class="tab-btn active" data-tab="recto" onclick="changerOngletGalerie('recto')">
+            ☀️ Recto - Moments Heureux
+          </button>
+          <button class="tab-btn" data-tab="verso" onclick="changerOngletGalerie('verso')">
+            🌙 Verso - Secrets
+          </button>
+        </div>
+        
+        <div id="tab-recto" class="tab-contenu active">
+          <div class="zone-action-galerie">
+            <label for="upload-recto" class="btn-principal">
+              📤 Ajouter Photos (Recto)
+              <input type="file" id="upload-recto" multiple accept="image/*" style="display: none;">
+            </label>
+          </div>
+          <div id="grille-recto" class="grille-photos"></div>
+          <div id="recto-vide" class="zone-vide-galerie">
+            <div class="icone-vide">📸</div>
+            <p>Aucune photo</p>
+          </div>
+        </div>
+        
+        <div id="tab-verso" class="tab-contenu">
+          <div class="zone-action-galerie">
+            <label for="upload-verso" class="btn-principal">
+              📤 Ajouter Photos (Verso)
+              <input type="file" id="upload-verso" multiple accept="image/*" style="display: none;">
+            </label>
+          </div>
+          <div id="grille-verso" class="grille-photos"></div>
+          <div id="verso-vide" class="zone-vide-galerie">
+            <div class="icone-vide">📸</div>
+            <p>Aucune photo secrète</p>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+  
+  <footer class="pied-page">
+    <div class="contenu-footer">
+      <p class="message-footer">Créé avec 💙 pour la Saint-Valentin 2026</p>
+      <p class="signature">Avec tout mon amour</p>
+    </div>
+  </footer>
+  
+  <!-- MODALS -->
+  <div id="modal-message" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-contenu">
+      <div class="modal-header">
+        <h3 class="modal-titre">💙 <span id="titre-modal-message">Nouveau Message</span></h3>
+        <button class="btn-fermer-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-message">
+          <div class="champ-formulaire">
+            <label>Ton Message :</label>
+            <textarea id="input-message" rows="6" required maxlength="500" placeholder="Écris ici..."></textarea>
+            <div class="compteur-caracteres"><span id="count-chars">0</span> / 500</div>
+          </div>
+          <div class="champ-formulaire">
+            <label>Tags :</label>
+            <input type="text" id="input-tags" placeholder="Tendresse, Passion...">
+          </div>
+          <div class="champ-formulaire">
+            <label>Humeur :</label>
+            <div class="selecteur-humeur">
+              <input type="radio" name="humeur" value="heureux" id="h1" checked>
+              <label for="h1" class="btn-humeur">😊</label>
+              <input type="radio" name="humeur" value="amoureux" id="h2">
+              <label for="h2" class="btn-humeur">😍</label>
+              <input type="radio" name="humeur" value="tendre" id="h3">
+              <label for="h3" class="btn-humeur">🥰</label>
+              <input type="radio" name="humeur" value="coeur" id="h4">
+              <label for="h4" class="btn-humeur">💙</label>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondaire btn-annuler-modal">Annuler</button>
+            <button type="submit" class="btn-principal">💙 Envoyer</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div id="modal-desir" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-contenu">
+      <div class="modal-header">
+        <h3 class="modal-titre">🎁 <span id="titre-modal-desir">Nouveau Désir</span></h3>
+        <button class="btn-fermer-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-desir">
+          <div class="champ-formulaire">
+            <label>Titre :</label>
+            <input type="text" id="input-titre-desir" required placeholder="Ex: Week-end à la mer">
+          </div>
+          <div class="champ-formulaire">
+            <label>Description (avec humour 😪) :</label>
+            <textarea id="input-description-desir" rows="4" required></textarea>
+          </div>
+          <div class="champ-formulaire">
+            <label>Priorité :</label>
+            <div class="selecteur-priorite">
+              <input type="radio" name="priorite" value="1" id="p1">
+              <label for="p1" class="btn-priorite">★</label>
+              <input type="radio" name="priorite" value="2" id="p2">
+              <label for="p2" class="btn-priorite">★★</label>
+              <input type="radio" name="priorite" value="3" id="p3" checked>
+              <label for="p3" class="btn-priorite">★★★</label>
+              <input type="radio" name="priorite" value="4" id="p4">
+              <label for="p4" class="btn-priorite">★★★★</label>
+              <input type="radio" name="priorite" value="5" id="p5">
+              <label for="p5" class="btn-priorite">★★★★★</label>
+            </div>
+          </div>
+          <div class="champ-formulaire">
+            <label>Catégorie :</label>
+            <select id="select-categorie-desir">
+              <option value="voyage">🌍 Voyage</option>
+              <option value="romantique">💐 Romantique</option>
+              <option value="moments">😴 Moments Intimes</option>
+              <option value="cadeaux">🎁 Cadeaux</option>
+              <option value="experiences">✨ Expériences</option>
+            </select>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondaire btn-annuler-modal">Annuler</button>
+            <button type="submit" class="btn-principal">💙 Sauvegarder</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div id="modal-photo" class="modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-contenu">
+      <div class="modal-header">
+        <h3 class="modal-titre">📸 Modifier Photo</h3>
+        <button class="btn-fermer-modal">×</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-photo">
+          <div class="preview-photo-modal">
+            <img id="preview-modal-photo" src="" alt="Aperçu">
+          </div>
+          <div class="champ-formulaire">
+            <label>Légende :</label>
+            <input type="text" id="input-legende-photo" required placeholder="Notre jour à la plage">
+          </div>
+          <div class="champ-formulaire">
+            <label>Date :</label>
+            <input type="date" id="input-date-photo" required>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn-secondaire btn-annuler-modal">Annuler</button>
+            <button type="submit" class="btn-principal">💙 Sauvegarder</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  
+  <div id="lightbox" class="lightbox">
+    <div class="lightbox-contenu">
+      <button class="btn-fermer-lightbox">×</button>
+      <img id="lightbox-image" src="" alt="Photo">
+      <div class="lightbox-info">
+        <p id="lightbox-date"></p>
+        <p id="lightbox-legende"></p>
+      </div>
+      <div class="lightbox-navigation">
+        <button class="btn-nav btn-prev">‹</button>
+        <button class="btn-nav btn-next">›</button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="script.js"></script>
+</body>
+</html>
